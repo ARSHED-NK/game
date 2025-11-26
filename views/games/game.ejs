@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>multiplication</title>
+    <link rel="stylesheet" href="./css/game.css">
+  
+
+</head>
+
+<body>
+    <div id="gameArea">
+        <div id="player">P</div>
+    </div>
+
+    <script>
+        const gameArea = document.getElementById("gameArea");
+        const player = document.getElementById("player");
+        let playerX = 180;
+        const laneWidth = 60;
+        const gameWidth = 400;
+        let gameInterval;
+
+
+
+        function movePlayer(move) {
+            playerX += move * laneWidth;
+            playerX = Math.max(0, Math.min(playerX, gameWidth - 40));
+            player.style.left = playerX + "px";
+        }
+
+
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") movePlayer(-1);
+            if (e.key === "ArrowRight") movePlayer(1);
+        });
+
+
+        function createObstacle() {
+            const obs = document.createElement("div");
+            obs.innerText = 'E'
+            obs.classList.add("obstacle");
+            obs.style.left = [0, 60, 120, 180, 240, 300, 360][Math.floor(Math.random() * 7)] + "px";
+            obs.style.top = "0px";
+            gameArea.appendChild(obs);
+
+
+
+            let obstacleInterval = setInterval(() => {
+                const top = parseInt(obs.style.top);
+                if (top > 560) {
+                    obs.remove();
+                    clearInterval(obstacleInterval);
+                } else {
+                    obs.style.top = top + 5 + "px";
+                }
+
+
+                if (top > 540 && parseInt(obs.style.left) === playerX) {
+                    alert("Game Over!");
+                    clearInterval(obstacleInterval);
+                    clearInterval(gameInterval);
+                    window.location.reload();
+                }
+            }, 20);
+        }
+
+
+
+        function startGame() {
+            gameInterval = setInterval(createObstacle, 1000);
+        }
+
+        startGame();
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>

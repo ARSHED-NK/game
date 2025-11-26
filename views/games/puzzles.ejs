@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop puzzle Game</title>
+    <link rel="stylesheet" href="./css/puzzles.css">
+   
+</head>
+
+<body>
+    <h1>Drag & Drop <br> &nbsp;&nbsp;&nbsp; Game</h1>
+    <div class="drag" id="drag">
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block1">
+                <img src="./image/1.png.jpg" alt="">
+            </div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block2"><img src="./image/2.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block3"><img src="./image/3.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block4"><img src="./image/4.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block5"><img src="./image/5.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block6"><img src="./image/6.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block7"><img src="./image/7.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block8"><img src="./image/8.png.jpg"
+                    alt=""></div>
+        </div>
+        <div class="dragbox">
+            <div class="images" draggable="true" ondragstart="drag(event)" id="block9"><img src="./image/9.png" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="board">
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+        <div class="dropBox" ondrop="drop(event)" ondragover="allowDrop(event)">
+        </div>
+    </div>
+
+
+    <button class="reset" onclick="window.location.reload();">Reset Puzzle</button>
+
+    <script>
+        function drag(event) {
+            event.dataTransfer.setData('text', event.currentTarget.id);
+        }
+
+
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+        function drop(event) {
+            event.preventDefault();
+            let data = event.dataTransfer.getData('text');
+            let draggedElement = document.getElementById(data);
+
+            // Ensure drop target is the .dropBox itself
+            let dropTarget = event.target.classList.contains('dropBox') ? event.target : event.target.closest('.dropBox');
+
+            if (dropTarget && dropTarget.children.length === 0) {
+                dropTarget.appendChild(draggedElement);
+            }
+        }
+
+
+        window.onload = function () {
+            let parent = document.getElementById('drag');
+            let dragboxes = Array.from(parent.children);
+            let frag = document.createDocumentFragment();
+
+            while (dragboxes.length) {
+                let randomIndex = Math.floor(Math.random() * dragboxes.length);
+                frag.appendChild(dragboxes.splice(randomIndex, 1)[0]);
+            }
+
+            parent.appendChild(frag);
+        }
+
+
+    </script>
+
+</body>
+
+</html>
